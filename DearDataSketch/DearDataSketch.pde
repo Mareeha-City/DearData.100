@@ -35,8 +35,8 @@ void colourOutline() {
 }
 
 //there should be a method that draws the keys when the space button is pressed
-//then, when the button is let go it should remove tha the circle keys 
-
+//then, when the button is let go it should remove tha keys
+//try to use key pressed method for this section then
 
 void key_square() {
 }
