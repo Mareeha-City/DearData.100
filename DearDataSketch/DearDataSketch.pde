@@ -4,28 +4,40 @@ void setup() {
   size(600, 800);
   background(225);
   
-  data = loadTable("myData.csv");  //loading the table into the csv file 
+  data = loadTable("myData.csv", "header");  //loading the table into the csv file 
   
-  drawShape();  //drawing the shapes - no colour or size change
+  colourFill();
+  
 }
 
 void draw() {
 }
 
 
-void drawShape() {  //this is the original method to create the basic circles
-  for (int row = 2; row < data.getRowCount(); row += 1) {
-      int col = (row - 2) % 10;
-      int r = (row - 2) / 10;
-
-      circle(20 + col * 40, 20 + r * 50, 35);
-  }
+void drawShape(int row) {
+  int col = (row - 1) % 10;
+  int r = (row - 1) / 10;
+  
+  strokeWeight(4);
+  circle(20 + col * 40, 30 + r * 50, 35);
 }
 
-void colourFill() {  //this is the method that changes the fill colour
-  for (int row = 2; row < data.getRowCount(); row += 1) {
-    int col = (row - 2);
-    int r = (row - 2) / 10;
+void colourFill() {
+  for (int row = 1; row < data.getRowCount(); row += 1) {
+
+    String drink = data.getString(row, "Drinks ");
+
+    if (drink.equalsIgnoreCase("matcha")) {
+      fill(132, 170, 110);
+    } else if (drink.equalsIgnoreCase("iced_tea")) {
+      fill(230, 191, 151);
+    } else if (drink.equalsIgnoreCase("coffee")) {
+      fill(186, 128, 88);
+    } else {
+      fill(74, 44, 40);
+    }
+
+    drawShape(row);
   }
 }
 
