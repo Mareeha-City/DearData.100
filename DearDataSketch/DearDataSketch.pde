@@ -1,29 +1,29 @@
 Table data;
 
 void setup() {
-  size(600, 800);
-  background(225);
+  size(600, 700);
+  background(250);
   
   data = loadTable("myData.csv", "header");  //loading the table into the csv file 
-  
-  colourFill();
   
 }
 
 void draw() {
+  
+  colourFill();
 }
 
 
 void drawShape(int row) {
-  int col = (row - 1) % 10;
-  int r = (row - 1) / 10;
+  int col = row % 10;
+  int r = row / 10;
   
   strokeWeight(4);
-  circle(20 + col * 40, 30 + r * 50, 35);
+  circle(30 + col * 60, 30 + r * 70, 40);
 }
 
 void colourFill() {
-  for (int row = 1; row < data.getRowCount(); row += 1) {
+  for (int row = 0; row < data.getRowCount(); row += 1) {
 
     String drink = data.getString(row, "Drinks ");
 
@@ -51,3 +51,5 @@ void colourOutline() {  //this is the method that changes the outline colour
 void key_square() {  //this is the method creating the key, and how it appears 
   
 }
+
+//there should be another interactable section where from left to right, the circles change to the right size 
