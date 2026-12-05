@@ -1,20 +1,25 @@
-final String[] DRINKS = {"matcha", "coffee", "iced_tea", "canned_drink"};
+ArrayList<DrinkCircle> drinks = new ArrayList<DrinkCircle>();
 
 Table data;
 
 void setup() {
   size(600, 700);
-  background(150);
 
   data = loadTable("myData.csv", "header");  //loading the table into the csv file
   
-  //Table table = loadTable("myData.csv", "header, csv");
-  //for (TableRow row:table.rows()) {
-  //  classname.add(new classname(row)
+  textFont(createFont("Lexend", 10));  //changing the text font of the deafauklt one processing has
   
+  for (int row = 0; row < data.getRowCount(); row++) {  //for loop to go through each row in the csv file
+    
+    String drink = data.getString(row, "Drinks").trim();
+    String flavour = data.getString(row, "Flavour ").trim();
+    String size = data.getString(row, "Size").trim();
+    
+  }
 }
 
 void draw() {
+  background(150);
   colours();
 }
 
@@ -23,7 +28,7 @@ void drawShape(int row) {
   int col = row % 10;
   int r = row / 10;
 
-  strokeWeight(4);
+  strokeWeight(5);
   circle(30 + col * 60, 30 + r * 70, 40);
 }
 
@@ -31,7 +36,7 @@ void drawShape(int row) {
 void colours() {
   for (int row = 0; row < data.getRowCount(); row += 1) {
 
-    String drink = data.getString(row, "Drinks ");
+    //String drink = data.getString(row, "Drinks ");
 
     if (drink.equalsIgnoreCase("matcha")) {
       fill(132, 170, 110);
@@ -43,7 +48,7 @@ void colours() {
       fill(74, 44, 40);
     }
 
-    String flavour = data.getString(row, "Flavour ");
+    //String flavour = data.getString(row, "Flavour ");
     //the colour pallete for the matcha
     if (flavour.equalsIgnoreCase("blueberry")) {
       stroke(58, 71, 211);
@@ -87,13 +92,5 @@ void colours() {
 }
 
 
-//new colours(rows);
-
-//methods in classes should not be void
-
-
-
-void key_square() {  //this is the method creating the key, and how it appears
+class DrinkCircle {
 }
-
-//there should be another interactable section where from left to right, the circles change to the right size
