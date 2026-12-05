@@ -93,4 +93,22 @@ void colours() {
 
 
 class DrinkCircle {
+  
+  //setting up fields 
+  String drink;
+  String flavour;
+  String size;
+  
+  float x;
+  float y;
+  float diameter = 40;
+  
+  //creating the constructor
+  DrinkCircle(String drink, String flavour, String size, float x, float y) {
+    
+    this.drink = drink;
+    this.flavour = flavour;
+    this.size = size;
+  }
+  
 }
