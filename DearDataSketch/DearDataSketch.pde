@@ -38,6 +38,7 @@ void draw() {
 
   //drawss the circles, calling the class
   for (DrinkCircle d : drinks) {
+    d.changeSize();
     d.drawCircle();
   }
 
@@ -69,6 +70,18 @@ class DrinkCircle {
 
     this.x = x;
     this.y = y;
+  }
+  
+  void changeSize() {
+    float = targetDiameter = 40;  //this is the original and default size of the circles
+    
+    if (size.equalsIgnoreCase("small")) {
+      targetDiameter = 25;
+    } else if (size.equalsIgnoreCase("medium")) {
+      targetDiameter = 40;
+    } else if (size.equalsIgnoreCase("large")) {
+      targetDiameter = 55;
+    }
   }
 
   void drawCircle() {
