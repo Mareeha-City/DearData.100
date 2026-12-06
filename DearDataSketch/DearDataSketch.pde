@@ -73,7 +73,7 @@ class DrinkCircle {
   }
   
   void changeSize() {
-    float = targetDiameter = 40;  //this is the original and default size of the circles
+    float targetDiameter = 40;  //this is the original and default size of the circles
     
     if (size.equalsIgnoreCase("small")) {
       targetDiameter = 25;
@@ -82,6 +82,11 @@ class DrinkCircle {
     } else if (size.equalsIgnoreCase("large")) {
       targetDiameter = 55;
     }
+    
+    float amount = map(mouseX, 0, width, 0, 1);
+    amount = constrain(amount, 0, 1);
+    
+    diameter = lerp(40, targetDiameter, amount);
   }
 
   void drawCircle() {
