@@ -16,7 +16,7 @@ void setup() {
   println("number of rows: " + data.getRowCount());
   
 
-  textFont(createFont("Lexend", 10));  //changing the text font of the deafauklt one processing has
+  textFont(createFont("Dialog", 10));  //changing the text font of the deafauklt one processing has
 
   for (int row = 0; row < data.getRowCount(); row++) {  //for loop to go through each row in the csv file
 
@@ -34,7 +34,7 @@ void setup() {
 }
 
 void draw() {
-  background(150); //background is in draw to constantly refresh it
+  background(223,206,227); //background is in draw to constantly refresh it
 
   //drawss the circles, calling the class
   for (DrinkCircle d : drinks) {
@@ -161,13 +161,13 @@ class DrinkCircle {
       boxY = mouseY - 105;
     }
 
-    fill(255);
+    fill(239, 225, 242);
     stroke(50);
     strokeWeight(1);
 
     rect(boxX, boxY, 170, 90, 8);
 
-    fill(30);
+    fill(25);
     textSize(12);
     textAlign(LEFT);
 
