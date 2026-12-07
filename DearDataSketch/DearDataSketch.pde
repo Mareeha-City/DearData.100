@@ -1,27 +1,27 @@
-ArrayList<DrinkCircle> drinks = new ArrayList<DrinkCircle>();
+ArrayList<DrinkCircle> drinks = new ArrayList<DrinkCircle>();  //array for the class
 
-Table data;
+Table data;  //data is recognised as a part of the table data type 
 
 void setup() {
   size(700, 700);
 
   data = loadTable("myData.csv", "header");  //loading the table into the csv file
   
-  if(data == null) {
-    println("CSV file not found");
+  if(data == null) {  //a check - checks if the csv file was loaded into the data
+    println("CSV file not found");  //the csv file was not loaded 
     return;
   }
   
   print("CSV file loaded");
-  println("number of rows: " + data.getRowCount());
+  println("number of rows: " + data.getRowCount());  //the csv file was loaded 
   
 
   textFont(createFont("Dialog", 10));  //changing the text font of the deafauklt one processing has
 
   for (int row = 0; row < data.getRowCount(); row++) {  //for loop to go through each row in the csv file
 
-    String drink = data.getString(row, "Drinks ").trim();
-    String flavour = data.getString(row, "Flavour ").trim();
+    String drink = data.getString(row, "Drinks ").trim();   //saves each column into the array
+    String flavour = data.getString(row, "Flavour ").trim();  //each row becomes a datapoint 
     String size = data.getString(row, "Size").trim();
 
     int col = row % 10;
@@ -29,7 +29,7 @@ void setup() {
     float x = 30 + col * 70;
     float y = 30 + r * 70;
 
-    drinks.add(new DrinkCircle(drink, flavour, size, x, y));
+    drinks.add(new DrinkCircle(drink, flavour, size, x, y));  //calling the class, to add to it
   }
 }
 
@@ -75,7 +75,7 @@ class DrinkCircle {
   void changeSize() {
     float targetDiameter = 40;  //this is the original and default size of the circles
     
-    if (size.equalsIgnoreCase("small")) {
+    if (size.equalsIgnoreCase("small")) {  //these if statements check the datapoints to change circle size
       targetDiameter = 25;
     } else if (size.equalsIgnoreCase("medium")) {
       targetDiameter = 40;
@@ -86,7 +86,7 @@ class DrinkCircle {
     float amount = map(mouseX, 0, width, 0, 1);
     amount = constrain(amount, 0, 1);
     
-    diameter = lerp(40, targetDiameter, amount);
+    diameter = lerp(40, targetDiameter, amount);  //makes circle change size gradually
   }
 
   void drawCircle() {
@@ -102,8 +102,7 @@ class DrinkCircle {
       fill(74, 44, 40);
     }
 
-    //rthe method then goes through each row of the 'flavour' column and colours the outline
-    
+    //the method now through each row of the 'flavour' column and colours the outline
     if (flavour.equalsIgnoreCase("blueberry")) {  //flavours for matcha
       stroke(58, 71, 211);
     } else if (flavour.equalsIgnoreCase("strawberry")) {
@@ -130,14 +129,13 @@ class DrinkCircle {
       stroke(249, 154, 171);
     }
 
-    //now, create the actual circles
+    //now it goes through the actual instructions for the circles
     strokeWeight(5);
 
     circle(x, y, diameter);
   }
 
   //method to check whether the mouse is hovering over a circle
-
   boolean isMouseOver() {
     float distance = dist(mouseX, mouseY, x, y);
 
@@ -147,7 +145,8 @@ class DrinkCircle {
       return false;
     }
   }
-
+  
+  //method for the info box - deciding size, making sure it stays in the sketch 
   void displayInfo() {
 
     float boxX = mouseX + 15;
@@ -168,7 +167,7 @@ class DrinkCircle {
     rect(boxX, boxY, 170, 90, 8);
 
     fill(25);
-    textSize(12);
+    textSize(15);
     textAlign(LEFT);
 
     text("drink: " + drink, boxX + 10, boxY + 20);
